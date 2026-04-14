@@ -21,7 +21,7 @@
         background: #111;
         padding: 10px;
         border-radius: 8px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
       }
       video {
         width: 100%;
@@ -32,7 +32,7 @@
         padding: 15px;
         background: #fff;
         border-radius: 8px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       }
       .links a {
         display: inline-block;
@@ -86,5 +86,18 @@
         </nav>
       </section>
     </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const video = document.querySelector("video");
+        const params = new URLSearchParams(window.location.search);
+        const time = params.get("t");
+
+        if (time && video) {
+          video.currentTime = parseInt(time, 10);
+          video.play();
+        }
+      });
+    </script>
   </body>
 </html>
